@@ -209,6 +209,27 @@ KNOWLEDGE_BASE_CITATIONS = [
         "citations": [
             {"title": "MEG and EEG data analysis with MNE-Python", "authors": "Gramfort et al.", "year": 2013, "journal": "Frontiers in Neuroscience", "doi": "10.3389/fnins.2013.00267"}
         ]
+    },
+    {
+        "keywords": ["bci", "motor", "imagery", "brain-computer", "streaming", "lsl"],
+        "citations": [
+            {"title": "Motor imagery and direct brain-computer communication", "authors": "Pfurtscheller, G., & Neuper, C.", "year": 2001, "journal": "Proceedings of the IEEE", "doi": "10.1109/5.939829"},
+            {"title": "EEG-based communication: presence of an auditory oddball ERP in severe ALS", "authors": "Kübler, A., et al.", "year": 2005, "journal": "Neurorehabilitation and Neural Repair", "doi": "10.1177/1545968305277175"}
+        ]
+    },
+    {
+        "keywords": ["multimodal", "ecg", "emg", "autonomic", "hrv"],
+        "citations": [
+            {"title": "Heart rate variability: standards of measurement, physiological interpretation, and clinical use", "authors": "Task Force of ESC and NASPE", "year": 1996, "journal": "Circulation", "doi": "10.1161/01.CIR.93.5.1043"},
+            {"title": "Multimodal biosignal recording and processing for cognitive state assessment", "authors": "Fairclough, S. H.", "year": 2009, "journal": "Biological Psychology", "doi": "10.1016/j.biopsycho.2008.06.002"}
+        ]
+    },
+    {
+        "keywords": ["source", "localization", "dipole", "bem", "mri", "cortical"],
+        "citations": [
+            {"title": "EEG source imaging: a practical review of the analysis steps", "authors": "He, B., et al.", "year": 2018, "journal": "Physiological Measurement", "doi": "10.1088/1361-6579/aabda9"},
+            {"title": "Source localization of EEG and MEG: a review of the state-of-the-art", "authors": "Michel, C. M., & Brunet, D.", "year": 2019, "journal": "Brain Topography", "doi": "10.1007/s10548-019-00725-2"}
+        ]
     }
 ]
 

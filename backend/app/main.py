@@ -7,6 +7,7 @@ from .routers.clinical import router as clinical_router
 from .routers.ai_agents import router as ai_agents_router
 from .routers.stream_ws import router as stream_ws_router
 from .routers.monitoring import router as monitoring_router
+from .routers.research_ecosystem import router as research_ecosystem_router
 from .security_middleware import ProductionSecurityHeadersMiddleware, RateLimitMiddleware
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -61,6 +62,7 @@ app.include_router(clinical_router)
 app.include_router(ai_agents_router)
 app.include_router(stream_ws_router)
 app.include_router(monitoring_router)
+app.include_router(research_ecosystem_router)
 
 @app.get("/")
 def root():
