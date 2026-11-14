@@ -219,7 +219,7 @@ class DemoLoginRequest(BaseModel):
 def demo_login(payload: DemoLoginRequest, db: Session = Depends(get_db)):
     """Authenticate predefined demo accounts for testing all 4 roles."""
     demo = payload.demo.lower()
-    if demo not in ["doctor", "patient", "researcher", "admin"]:
+    if demo not in ["doctor", "patient", "researcher", "admin", "superadmin", "super_admin"]:
         raise HTTPException(status_code=400, detail="Invalid demo identifier")
 
     demo_map = {
@@ -244,6 +244,18 @@ def demo_login(payload: DemoLoginRequest, db: Session = Depends(get_db)):
         "admin": {
             "email": "admin.demo@neuromind.ai",
             "full_name": "System Administrator",
+            "password": "Admin@12345",
+            "role": RoleEnum.ADMIN,
+        },
+        "superadmin": {
+            "email": "superadmin@neuromind.ai",
+            "full_name": "Super Administrator",
+            "password": "Admin@12345",
+            "role": RoleEnum.ADMIN,
+        },
+        "super_admin": {
+            "email": "superadmin@neuromind.ai",
+            "full_name": "Super Administrator",
             "password": "Admin@12345",
             "role": RoleEnum.ADMIN,
         },
