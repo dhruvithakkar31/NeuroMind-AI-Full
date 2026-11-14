@@ -7,14 +7,27 @@ DEFAULT_RECORDINGS_DIR = str(BACKEND_DIR / "data" / "recordings")
 
 class Settings(BaseSettings):
     APP_NAME: str = "NeuroMind AI"
+    ENVIRONMENT: str = "development"  # development / staging / production
     SECRET_KEY: str = "super-secret-key-change-in-prod-12345"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     DATABASE_URL: str = DEFAULT_DB_URL
-    CORS_ORIGINS: str = "http://localhost:5173"
+    # Connection pooling for PostgreSQL
+    DB_POOL_SIZE: int = 20
+    DB_MAX_OVERFLOW: int = 10
+    DB_POOL_TIMEOUT: int = 30
+    DB_POOL_RECYCLE: int = 1800
+
+    # Redis & Task Queue
+    REDIS_URL: str = "redis://localhost:6379/0"
+
+    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5174,http://localhost:3000,http://127.0.0.1:5173"
     RECORDINGS_DIR: str = DEFAULT_RECORDINGS_DIR
     MAX_UPLOAD_MB: int = 500
     ALLOWED_EXTENSIONS: str = ".edf,.bdf,.fif,.gdf,.vhdr,.set"
     JWT_ALGORITHM: str = "HS256"
+
+    # Rate limiting
+    RATE_LIMIT_PER_MINUTE: int = 120
 
     @property
     def cors_origins_list(self):

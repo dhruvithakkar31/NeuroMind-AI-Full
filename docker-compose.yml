@@ -1,6 +1,49 @@
 version: '3.8'
 
 services:
+  # ============================================================================
+  # 1. PostgreSQL 16 Enterprise Database
+  # ============================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: neuromind-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-neuromind_prod}
+      POSTGRES_USER: ${POSTGRES_USER:-neuromind_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChangeMeInProduction_StrongPassword123!}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-neuromind_admin} -d ${POSTGRES_DB:-neuromind_prod}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # 2. Redis 7 High-Throughput Queue & Cache
+  # ============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: neuromind-redis
+    restart: always
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-RedisStrongPass2026!}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-RedisStrongPass2026!}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================================
+  # 3. FastAPI Scientific Backend
+  # ============================================================================
   backend:
     build:
       context: ./backend
@@ -11,17 +54,61 @@ services:
       - "8000:8000"
     environment:
       - PYTHONUNBUFFERED=1
-      - DATABASE_URL=sqlite:////app/neuromind.db
-      - SECRET_KEY=neuromind-production-secret-key-replace-in-env
-      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:80,http://127.0.0.1:5173
+      - ENVIRONMENT=production
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-neuromind_admin}:${POSTGRES_PASSWORD:-ChangeMeInProduction_StrongPassword123!}@postgres:5432/${POSTGRES_DB:-neuromind_prod}
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-RedisStrongPass2026!}@redis:6379/0
+      - CELERY_BROKER_URL=redis://:${REDIS_PASSWORD:-RedisStrongPass2026!}@redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://:${REDIS_PASSWORD:-RedisStrongPass2026!}@redis:6379/0
+      - SECRET_KEY=${SECRET_KEY:-neuro-prod-token-signing-key-random-bytes-change-now}
+      - CORS_ORIGINS=http://localhost,http://localhost:80,https://neuromind.ai
+      - DB_POOL_SIZE=20
+      - DB_MAX_OVERFLOW=10
+      - DB_POOL_TIMEOUT=30
+      - DB_POOL_RECYCLE=1800
+      - RATE_LIMIT_PER_MINUTE=180
     volumes:
-      - backend-data:/app/data
+      - recordings-data:/app/data/recordings
+      - backups-data:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
-      interval: 30s
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/system/health/deep"]
+      interval: 15s
       timeout: 5s
       retries: 3
 
+  # ============================================================================
+  # 4. Celery Distributed Worker (Asynchronous AutoML, MNE & Heavy ML)
+  # ============================================================================
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: neuromind-celery-worker
+    restart: unless-stopped
+    command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=INFO", "--concurrency=2", "-Ofair"]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ENVIRONMENT=production
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-neuromind_admin}:${POSTGRES_PASSWORD:-ChangeMeInProduction_StrongPassword123!}@postgres:5432/${POSTGRES_DB:-neuromind_prod}
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-RedisStrongPass2026!}@redis:6379/0
+      - CELERY_BROKER_URL=redis://:${REDIS_PASSWORD:-RedisStrongPass2026!}@redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://:${REDIS_PASSWORD:-RedisStrongPass2026!}@redis:6379/0
+      - SECRET_KEY=${SECRET_KEY:-neuro-prod-token-signing-key-random-bytes-change-now}
+    volumes:
+      - recordings-data:/app/data/recordings
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ============================================================================
+  # 5. React 18 Frontend & Nginx Reverse Proxy
+  # ============================================================================
   frontend:
     build:
       context: ./frontend
@@ -35,4 +122,7 @@ services:
         condition: service_healthy
 
 volumes:
-  backend-data:
+  postgres-data:
+  redis-data:
+  recordings-data:
+  backups-data:
