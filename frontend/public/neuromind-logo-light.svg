@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 90" fill="none">
+  <defs>
+    <!-- Primary Gradient: Electric Cyan to Cobalt Blue -->
+    <linearGradient id="nml-cyan-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="60%" stop-color="#0369A1" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <!-- Secondary Gradient: Cobalt to Vivid Violet -->
+    <linearGradient id="nml-blue-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="50%" stop-color="#6D28D9" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- Core Monogram N Gradient -->
+    <linearGradient id="nml-core-n" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="40%" stop-color="#2563EB" />
+      <stop offset="70%" stop-color="#6D28D9" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- Badge Border Gradient -->
+    <linearGradient id="nml-badge-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== ICON MARK (X: 10 to 80, Y: 10 to 80) ==================== -->
+  <g transform="translate(5, 5)">
+    <!-- Outer Orbital Guide -->
+    <circle cx="40" cy="40" r="36" stroke="#0284C7" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.25" />
+
+    <!-- Left Hemisphere -->
+    <path
+      d="M 37 13 C 24 13, 12 20, 12 34 C 12 44, 18 51, 26 59 C 31 64, 35 66, 37 67"
+      stroke="url(#nml-cyan-blue)"
+      stroke-width="2.8"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 18 28 C 22 28, 27 30, 27 37 C 27 42, 21 45, 24 51"
+      stroke="url(#nml-cyan-blue)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      opacity="0.8"
+    />
+
+    <!-- Right Hemisphere -->
+    <path
+      d="M 43 13 C 56 13, 68 20, 68 34 C 68 44, 62 51, 54 59 C 49 64, 45 66, 43 67"
+      stroke="url(#nml-blue-violet)"
+      stroke-width="2.8"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 62 28 C 58 28, 53 30, 53 37 C 53 42, 59 45, 56 51"
+      stroke="url(#nml-blue-violet)"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      opacity="0.8"
+    />
+
+    <!-- Cross Synaptic Fibers -->
+    <line x1="12" y1="34" x2="27" y2="27" stroke="#0284C7" stroke-width="1" opacity="0.3" stroke-dasharray="2 2" />
+    <line x1="68" y1="34" x2="53" y2="27" stroke="#7C3AED" stroke-width="1" opacity="0.3" stroke-dasharray="2 2" />
+    <line x1="26" y1="59" x2="27" y2="53" stroke="#0284C7" stroke-width="1" opacity="0.3" stroke-dasharray="2 2" />
+    <line x1="54" y1="59" x2="53" y2="53" stroke="#7C3AED" stroke-width="1" opacity="0.3" stroke-dasharray="2 2" />
+
+    <!-- "N" Monogram Central Spine -->
+    <line x1="27" y1="53" x2="27" y2="27" stroke="url(#nml-core-n)" stroke-width="3.2" stroke-linecap="round" />
+    <line x1="27" y1="27" x2="53" y2="53" stroke="url(#nml-core-n)" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="53" y1="53" x2="53" y2="27" stroke="url(#nml-core-n)" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Quantum Signal Nodes -->
+    <circle cx="27" cy="27" r="3.4" fill="#0284C7" />
+    <circle cx="27" cy="27" r="1.8" fill="#FFFFFF" />
+
+    <circle cx="27" cy="53" r="3" fill="#0369A1" />
+    <circle cx="27" cy="53" r="1.5" fill="#FFFFFF" />
+
+    <circle cx="53" cy="27" r="3" fill="#7C3AED" />
+    <circle cx="53" cy="27" r="1.5" fill="#FFFFFF" />
+
+    <circle cx="53" cy="53" r="3.4" fill="#6D28D9" />
+    <circle cx="53" cy="53" r="1.8" fill="#FFFFFF" />
+
+    <circle cx="40" cy="40" r="2.6" fill="#2563EB" />
+    <circle cx="40" cy="40" r="1.3" fill="#FFFFFF" />
+
+    <circle cx="37" cy="13" r="2" fill="#0284C7" />
+    <circle cx="43" cy="13" r="2" fill="#7C3AED" />
+    <circle cx="12" cy="34" r="2" fill="#0284C7" />
+    <circle cx="68" cy="34" r="2" fill="#7C3AED" />
+  </g>
+
+  <!-- ==================== TYPOGRAPHY ==================== -->
+  <g transform="translate(100, 0)">
+    <!-- Primary Wordmark: NEUROMIND -->
+    <text
+      x="0"
+      y="48"
+      font-family="system-ui, -apple-system, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif"
+      font-size="34"
+      font-weight="800"
+      letter-spacing="1.5"
+      fill="#0F172A"
+    >NEUROMIND</text>
+
+    <!-- Distinct AI Badge -->
+    <g transform="translate(225, 23)">
+      <rect
+        x="0"
+        y="0"
+        width="44"
+        height="26"
+        rx="7"
+        fill="#F0F9FF"
+        stroke="url(#nml-badge-border)"
+        stroke-width="1.2"
+      />
+      <circle cx="10" cy="13" r="2.4" fill="#0284C7" />
+      <text
+        x="18"
+        y="17"
+        font-family="system-ui, -apple-system, 'SF Pro Display', 'Inter', sans-serif"
+        font-size="13"
+        font-weight="800"
+        letter-spacing="1"
+        fill="#0284C7"
+      >AI</text>
+    </g>
+
+    <!-- Subtitle: Brand Domain Tagline -->
+    <text
+      x="2"
+      y="68"
+      font-family="system-ui, -apple-system, 'SF Pro Text', 'Inter', sans-serif"
+      font-size="9"
+      font-weight="600"
+      letter-spacing="2.2"
+      fill="#475569"
+    >DECODING THE BRAIN WITH PRECISION AI</text>
+  </g>
+</svg>

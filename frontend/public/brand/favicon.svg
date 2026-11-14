@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fav-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="fav-cyan-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <linearGradient id="fav-blue-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <linearGradient id="fav-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#C084FC" />
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#fav-bg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Dual Hemisphere Brain Curves -->
+  <!-- Left -->
+  <path
+    d="M 29 14 C 18 14, 10 20, 10 31 C 10 39, 15 45, 21 51 C 25 55, 28 56, 29 57"
+    stroke="url(#fav-cyan-blue)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Right -->
+  <path
+    d="M 35 14 C 46 14, 54 20, 54 31 C 54 39, 49 45, 43 51 C 39 55, 36 56, 35 57"
+    stroke="url(#fav-blue-violet)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Central "N" Monogram -->
+  <line x1="22" y1="46" x2="22" y2="22" stroke="url(#fav-core)" stroke-width="3" stroke-linecap="round" />
+  <line x1="22" y1="22" x2="42" y2="46" stroke="url(#fav-core)" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="42" y1="46" x2="42" y2="22" stroke="url(#fav-core)" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Signal Nodes -->
+  <circle cx="22" cy="22" r="3" fill="#00F0FF" />
+  <circle cx="22" cy="22" r="1.5" fill="#FFFFFF" />
+
+  <circle cx="42" cy="46" r="3" fill="#A855F7" />
+  <circle cx="42" cy="46" r="1.5" fill="#FFFFFF" />
+
+  <circle cx="22" cy="46" r="2.2" fill="#00F0FF" />
+  <circle cx="42" cy="22" r="2.2" fill="#A855F7" />
+
+  <circle cx="32" cy="34" r="2" fill="#38BDF8" />
+</svg>
