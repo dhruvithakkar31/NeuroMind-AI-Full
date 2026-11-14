@@ -1,0 +1,44 @@
+{
+  "dataset": "PhysioNet EEG Motor Movement/Imagery (S001R04)",
+  "license": "ODC Public Domain Dedication and Licence (PDDL)",
+  "sampling_rate_hz": 160.0,
+  "total_channels": 64,
+  "evaluated_channels": 16,
+  "duration_sec": 125.0,
+  "n_epochs": 62,
+  "epoch_duration_sec": 2.0,
+  "validation_strategy": "3-Fold Stratified Cross-Validation (No Data Leakage)",
+  "random_seed": 42,
+  "models": {
+    "Support Vector Machine (RBF)": {
+      "accuracy": 0.5167,
+      "accuracy_std": 0.0306,
+      "f1_score": 0.4365,
+      "f1_std": 0.3088,
+      "precision": 0.3431,
+      "recall": 0.6,
+      "roc_auc": 0.4258,
+      "roc_auc_std": 0.0443
+    },
+    "Random Forest (100 Trees)": {
+      "accuracy": 0.4365,
+      "accuracy_std": 0.0489,
+      "f1_score": 0.4378,
+      "f1_std": 0.0743,
+      "precision": 0.4345,
+      "recall": 0.4485,
+      "roc_auc": 0.4408,
+      "roc_auc_std": 0.0539
+    },
+    "Logistic Regression (L2)": {
+      "accuracy": 0.4841,
+      "accuracy_std": 0.0112,
+      "f1_score": 0.2151,
+      "f1_std": 0.3041,
+      "precision": 0.1587,
+      "recall": 0.3333,
+      "roc_auc": 0.5758,
+      "roc_auc_std": 0.0547
+    }
+  }
+}
