@@ -1,7 +1,7 @@
 // src/pages/DigitalTwin.tsx
 import { useState, useEffect, useRef } from "react";
 import { Play, RotateCcw, Save, Loader2, AlertCircle } from "lucide-react";
-import api from "../services/api";
+import api, { API_URL } from "../services/api";
 import Brain3DViewer from "../components/Brain3DViewer";
 
 type Mode = "eeg" | "ecg" | "simulation";
@@ -55,9 +55,8 @@ export default function DigitalTwin() {
       return;
     }
 
-    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const host = window.location.hostname || "localhost";
-    const wsUrl = `${protocol}//${host}:8000/ws/stream/${selectedRec.id}`;
+    const wsBase = API_URL.replace(/^http/, "ws");
+    const wsUrl = `${wsBase}/ws/stream/${selectedRec.id}`;
     const ws = new WebSocket(wsUrl);
     wsRef.current = ws;
 

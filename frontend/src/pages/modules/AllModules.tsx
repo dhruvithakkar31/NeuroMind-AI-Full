@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../../services/api';
+import api, { API_URL } from '../../services/api';
 import { PageHeader, EmptyState, Loading, ErrorBox, MetricCard, StatusBadge, RunBar, PlotCard, ResearchDisclaimer } from '../../components/common';
 import Plot from 'react-plotly.js';
 
@@ -1136,19 +1136,19 @@ export function M36() {
       <div className='card p-5 mb-6'>
         <h3 className='text-sm font-semibold text-white mb-3'>Documentation</h3>
         <div className='grid grid-cols-1 md:grid-cols-3 gap-3'>
-          <a href='http://localhost:8000/docs' target='_blank' rel='noreferrer' className='card p-4 hover:shadow-lg transition group'>
+          <a href={`${API_URL}/docs`} target='_blank' rel='noreferrer' className='card p-4 hover:shadow-lg transition group'>
             <div className='flex items-center gap-3'>
               <div className='w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 grid place-items-center text-white'>📘</div>
               <div><h4 className='text-sm font-semibold text-white group-hover:text-violet-700'>Swagger UI</h4><p className='text-xs text-slate-400'>Interactive API docs</p></div>
             </div>
           </a>
-          <a href='http://localhost:8000/redoc' target='_blank' rel='noreferrer' className='card p-4 hover:shadow-lg transition group'>
+          <a href={`${API_URL}/redoc`} target='_blank' rel='noreferrer' className='card p-4 hover:shadow-lg transition group'>
             <div className='flex items-center gap-3'>
               <div className='w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 grid place-items-center text-white'>📖</div>
               <div><h4 className='text-sm font-semibold text-white group-hover:text-violet-700'>ReDoc</h4><p className='text-xs text-slate-400'>Structured documentation</p></div>
             </div>
           </a>
-          <a href='http://localhost:8000/openapi.json' target='_blank' rel='noreferrer' className='card p-4 hover:shadow-lg transition group'>
+          <a href={`${API_URL}/openapi.json`} target='_blank' rel='noreferrer' className='card p-4 hover:shadow-lg transition group'>
             <div className='flex items-center gap-3'>
               <div className='w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-500 grid place-items-center text-white'>JSON</div>
               <div><h4 className='text-sm font-semibold text-white group-hover:text-violet-700'>OpenAPI JSON</h4><p className='text-xs text-slate-400'>Raw specification</p></div>
@@ -1227,7 +1227,7 @@ export function M36() {
             )}
 
             <div className='flex gap-2 mt-4'>
-              <a href={'http://localhost:8000/docs'} target='_blank' rel='noreferrer' className='btn-primary text-sm'>Try in Swagger</a>
+              <a href={`${API_URL}/docs`} target='_blank' rel='noreferrer' className='btn-primary text-sm'>Try in Swagger</a>
               <button onClick={function() { setSelected(null); }} className='btn-ghost text-sm'>Close</button>
             </div>
           </div>

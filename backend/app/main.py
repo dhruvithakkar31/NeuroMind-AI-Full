@@ -78,8 +78,8 @@ def health():
 async def global_exception_handler(request: Request, exc: Exception):
     logger.error(f"Unhandled exception on {request.method} {request.url.path}: {exc}", exc_info=True)
     origin = request.headers.get("origin", "")
-    allowed = ["http://localhost:5173", "http://localhost:5174", "http://localhost:3000", "http://127.0.0.1:5173"]
-    allow_origin = origin if origin in allowed else "http://localhost:5173"
+    allowed = settings.cors_origins_list
+    allow_origin = origin if origin in allowed else (allowed[0] if allowed else "*")
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error", "error": str(exc)[:200]},

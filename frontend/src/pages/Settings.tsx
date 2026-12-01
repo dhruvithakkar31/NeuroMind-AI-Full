@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../store/useAuthStore";
-import api from "../services/api";
+import { API_URL } from "../services/api";
 import { 
   Settings as SettingsIcon, User, Bell, Shield, Lock, Database, Beaker,
   Users, Code, Plug, BarChart3, CreditCard, Sun, Moon, Globe, Save,
@@ -337,10 +337,10 @@ export default function Settings() {
             <Card title="API Documentation">
               <div className="text-sm text-slate-600">
                 <p>Full API documentation is available at:</p>
-                <a href="http://localhost:8000/docs" target="_blank" rel="noreferrer" className="text-violet-700 hover:underline mt-2 inline-flex items-center gap-1">
-                  <Code size={14} /> http://localhost:8000/docs (Swagger UI)
+                <a href={`${API_URL}/docs`} target="_blank" rel="noreferrer" className="text-violet-700 hover:underline mt-2 inline-flex items-center gap-1">
+                  <Code size={14} /> {API_URL}/docs (Swagger UI)
                 </a>
-                <a href="http://localhost:8000/openapi.json" target="_blank" rel="noreferrer" className="text-violet-700 hover:underline mt-1 block">
+                <a href={`${API_URL}/openapi.json`} target="_blank" rel="noreferrer" className="text-violet-700 hover:underline mt-1 block">
                   OpenAPI JSON
                 </a>
               </div>
